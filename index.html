@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d19">
+<title>Emilia Stories — Stories that stay with you</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">E</span><span>EMILIA <b>STORIES</b></span></a>
+  <nav><a href="#discover">Discover</a><a href="#languages">Languages</a><button class="outline" id="adminOpen">Admin</button></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">A WORLD OF STORIES IN YOUR LANGUAGE</p>
+    <h1>Press play.<br><em>Enter another world.</em></h1>
+    <p class="sub">Discover immersive audio novels, unforgettable characters and stories from across India.</p>
+    <a class="primary" href="#discover">Explore stories <span>↗</span></a>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-visual"><span>EMILIA</span><strong>STORIES</strong><small>YOUR NEXT WORLD AWAITS</small></div><div class="sound-wave">♫　♪　♫</div></div>
+</section>
+<section class="toolbar" id="discover">
+  <div><p class="eyebrow">THE LIBRARY</p><h2>Find your next obsession</h2></div>
+  <input id="search" placeholder="Search stories..." aria-label="Search stories">
+</section>
+<div class="filters" id="languages">
+  <select id="language"><option value="">All Indian languages</option><option>Malayalam</option><option>Tamil</option><option>Hindi</option><option>Telugu</option><option>Kannada</option><option>Bengali</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option><option>Assamese</option><option>Urdu</option><option>Konkani</option><option>Kashmiri</option><option>Manipuri</option><option>Sanskrit</option><option>Other</option></select>
+  <select id="category"><option value="">All genres</option><option>Romance</option><option>Thriller</option><option>Horror</option><option>Fantasy</option><option>Mystery</option><option>Historical</option><option>Drama</option><option>Mythology</option><option>Science Fiction</option><option>Other</option></select>
+</div>
+<section class="library" id="library"><div class="empty"><span>✦</span><h3>Your story universe is waiting</h3><p>New audio novels will appear here when the admin publishes them.</p></div></section>
+</main>
+<footer><span>© <span id="year"></span> Emilia Stories</span><span>Made for the love of stories.</span></footer>
+<div class="player" id="player" hidden>
+  <div class="now-playing"><div class="mini-cover" id="miniCover">E</div><div><b id="trackTitle">Choose an episode</b><small id="trackStory">Emilia Stories</small></div></div>
+  <audio id="audio" controls></audio>
+  <button class="close-player" id="closePlayer" aria-label="Close player">×</button>
+</div>
+<div class="modal" id="adminModal" hidden><div class="modal-card">
+  <button class="modal-close" data-close="adminModal">×</button>
+  <div id="loginView"><p class="eyebrow">PRIVATE ACCESS</p><h2>Admin sign in</h2><p class="muted">Only the platform administrator can publish stories.</p>
+    <form id="loginForm"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="primary full">Sign in</button><p class="error" id="loginError"></p></form>
+  </div>
+  <div id="dashboardView" hidden>
+    <p class="eyebrow">CONTROL ROOM</p><h2>Publishing dashboard</h2>
+    <div class="stats"><div><b id="statStories">0</b><small>Stories</small></div><div><b id="statEpisodes">0</b><small>Episodes</small></div><div><b id="statPlays">0</b><small>Plays</small></div></div>
+    <h3>Add a new story</h3>
+    <form id="storyForm" enctype="multipart/form-data" class="admin-form">
+      <label>Story title<input name="title" required></label><label>Language<select name="language" required><option value="">Choose language</option><option>Malayalam</option><option>Tamil</option><option>Hindi</option><option>Telugu</option><option>Kannada</option><option>Bengali</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option><option>Assamese</option><option>Urdu</option><option>Konkani</option><option>Kashmiri</option><option>Manipuri</option><option>Sanskrit</option><option>Other</option></select></label>
+      <label>Genre<select name="category" required><option value="">Choose genre</option><option>Romance</option><option>Thriller</option><option>Horror</option><option>Fantasy</option><option>Mystery</option><option>Historical</option><option>Drama</option><option>Mythology</option><option>Science Fiction</option><option>Other</option></select></label>
+      <label>Description<textarea name="description" rows="3"></textarea></label><label>Cover image<input name="cover" type="file" accept="image/*"></label>
+      <button class="primary full">Create story</button><p class="success" id="storyMessage"></p>
+    </form>
+    <h3>Upload an episode</h3>
+    <form id="episodeForm" enctype="multipart/form-data" class="admin-form">
+      <label>Story<select name="story_id" id="storySelect" required></select></label>
+      <div class="two"><label>Season<input type="number" name="season" min="1" value="1"></label><label>Episode number<input type="number" name="episode_number" min="1" required></label></div>
+      <label>Episode title<input name="title" required></label><label>Audio file<input type="file" name="audio" accept="audio/*" required></label><label>Duration (optional)<input name="duration" placeholder="e.g. 18 min"></label>
+      <button class="primary full">Upload episode</button><p class="success" id="episodeMessage"></p>
+    </form>
+    <h3>Manage stories</h3><div id="manageList" class="manage-list"></div>
+    <button class="outline full" id="logout">Sign out</button>
+  </div>
+</div></div>
+<script src="/app.js"></script>
+</body></html>
